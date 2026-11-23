@@ -4,8 +4,8 @@
 1. **Research and specs (Claude, chat).** Before writing any code, I used
    Claude to research and compare options (backend framework, market-data
    limits, hosting free tiers) and to write the specs:
-   [`01-product.md`](./specs/01-product.md), [`02-backend.md`](./specs/02-backend.md)
-   and [`03-frontend.md`](./specs/03-frontend.md). I made the product
+   [`01-product.md`](./spec/01-product.md), [`02-backend.md`](./spec/02-backend.md)
+   and [`03-frontend.md`](./spec/03-frontend.md). I made the product
    decisions; Claude helped me structure them and pointed out trade-offs.
 2. **Implementation (Claude Code).** Each session referenced the relevant spec
    and built **one feature at a time** (e.g. auth, then profile, then
@@ -23,11 +23,11 @@
 ## Branding and design system
 1. **Design system first.** With Claude Code and the UI UX Pro Max skill, I
    generated a design system for a fintech product for beginners: color
-   palette, typography, style and anti-patterns. Saved as
-   <path, e.g. `design-system/MASTER.md`> so every feature follows the same
+   palette, typography, style and anti-patterns, implemented as design tokens
+   in `frontend/src/app/globals.css` so every feature follows the same
    visual rules.
 2. **Brand guidelines.** From that design system, Claude helped me write the
-   brand guidelines (<path>): logo usage, colors, typography and icon style.
+   brand guidelines ([`docs/brand-guidelines.md`](../docs/brand-guidelines.md)): logo usage, colors, typography and icon style.
 3. **Logo and icons.** Claude helped me write the prompts for Recraft V4.1 Pro
    Vector, based on the brand guidelines. I ran them through OpenRouter, which
    gives API access to Recraft. Recraft generates native, editable SVG, so the
@@ -55,7 +55,7 @@ kept the app consistent across features built in separate AI sessions.
 | Folder | Contents |
 |---|---|
 | [`system/`](./system) | `CLAUDE.md`: rules and conventions for the AI (imported from the root `CLAUDE.md`) |
-| [`specs/`](./specs) | Product, backend and frontend specs, written before implementation |
+| [`spec/`](./spec) | Product, backend and frontend specs, written before implementation |
 | [`sessions/`](./sessions) | Prompts I sent, in order: spec chat, implementation sessions, Recraft prompts |
 
 ## Issues and fixes
